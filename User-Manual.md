@@ -182,4 +182,4 @@ tab. If the selected file has to be opened in a tab always, then set the
 following variable to 1. If the file is already opened in a tab, then the
 cursor will be moved to that tab.
 
-      let MRU_Max_Submenu_Entries = 15
+      let MRU_Open_File_Use_Tabs = 0
