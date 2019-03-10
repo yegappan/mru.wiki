@@ -176,3 +176,10 @@ The default setting for this is 10. You can change this to increase the
 number of file names displayed in a single sub-menu:
 
       let MRU_Max_Submenu_Entries = 15
+
+When opening a file from the MRU list, the file is opened in the current
+tab. If the selected file has to be opened in a tab always, then set the
+following variable to 1. If the file is already opened in a tab, then the
+cursor will be moved to that tab.
+
+      let MRU_Max_Submenu_Entries = 15
