@@ -9,15 +9,15 @@ plugin needs Vim 7.0 and above. If you are using an earlier version of
 Vim, then you should use an older version of the MRU plugin.
 
 The recently used file names are stored in a file specified by the Vim
-MRU_File variable.
+`MRU_File` variable.
 
 # Installation
 1. Copy the mru.vim file to one of the following directories:
-      * Unix/Linux: $HOME/.vim/plugin
-      * MS-Windows: $HOME/vimfiles/plugin
-      * Mac OS X: $VIM/.vim/plugin
-      * Others: $VIM/vimfiles/plugin
-1. Set the MRU_File Vim variable in the .vimrc file to the location of a
+      * Unix/Linux: `$HOME/.vim/plugin`
+      * MS-Windows: `$HOME/vimfiles/plugin`
+      * Mac OS X: `$VIM/.vim/plugin`
+      * Others: `$VIM/vimfiles/plugin`
+1. Set the `MRU_File` Vim variable in the `.vimrc` file to the location of a
    file to store the most recently edited file names. This step is needed
    only if you want to change the default MRU filename.
 1. Restart Vim.
@@ -25,8 +25,8 @@ MRU_File variable.
    In GUI Vim, you can use the 'File->Recent Files' menu to access the
    recently used files.
 
-To uninstall this plugin, remove this file (mru.vim) from the
-$HOME/.vim/plugin or $HOME/vimfiles/plugin or the $VIM/vimfile/plugin
+To uninstall this plugin, remove this file (`mru.vim`) from the
+`$HOME/.vim/plugin` or `$HOME/vimfiles/plugin` or the `$VIM/vimfile/plugin`
 directory.
 
 # Usage
@@ -99,8 +99,8 @@ plugin. Set the following variables in your .vimrc file using the 'let'
 command.
 
 The list of recently edited file names is stored in the file specified by the
-MRU_File variable.  The default setting for this variable is
-$HOME/.vim_mru_files for Unix-like systems and $USERPROFILE/_vim_mru_files
+`MRU_File` variable.  The default setting for this variable is
+`$HOME/.vim_mru_files` for Unix-like systems and `$USERPROFILE/_vim_mru_files`
 for MS-Windows systems. You can change this variable to point to a file by
 adding the following line to the .vimrc file:
 
@@ -108,17 +108,17 @@ adding the following line to the .vimrc file:
 
 By default, the plugin will remember the names of the last 100 used files.
 As you edit more files, old file names will be removed from the MRU list.
-You can set the 'MRU_Max_Entries' variable to remember more file names. For
+You can set the `MRU_Max_Entries` variable to remember more file names. For
 example, to remember 1000 most recently used file names, you can use
 
       let MRU_Max_Entries = 1000
 
 By default, all the edited file names will be added to the MRU list. If you
 want to exclude file names matching a list of patterns, you can set the
-MRU_Exclude_Files variable to a list of Vim regular expressions. By default,
+`MRU_Exclude_Files` variable to a list of Vim regular expressions. By default,
 this variable is set to an empty string. For example, to not include files
-in the temporary (/tmp, /var/tmp and D:\temp) directories, you can set the
-MRU_Exclude_Files variable to
+in the temporary (`/tmp`, `/var/tmp` and `D:\temp`) directories, you can set the
+`MRU_Exclude_Files` variable to
 
       let MRU_Exclude_Files = '^/tmp/.*\|^/var/tmp/.*'  " For Unix
       let MRU_Exclude_Files = '^D:\\temp\\.*'           " For MS-Windows
@@ -126,23 +126,23 @@ MRU_Exclude_Files variable to
 The specified pattern should be a Vim regular expression pattern.
 
 If you want to add only file names matching a set of patterns to the MRU
-list, then you can set the MRU_Include_Files variable. This variable should
+list, then you can set the `MRU_Include_Files` variable. This variable should
 be set to a Vim regular expression pattern. For example, to add only .c and
 .h files to the MRU list, you can set this variable as below:
 
       let MRU_Include_Files = '\.c$\|\.h$'
 
-By default, MRU_Include_Files is set to an empty string and all the edited
+By default, `MRU_Include_Files `is set to an empty string and all the edited
 filenames are added to the MRU list.
 
-The default height of the MRU window is 8. You can set the MRU_Window_Height
+The default height of the MRU window is 8. You can set the `MRU_Window_Height`
 variable to change the window height.
 
       let MRU_Window_Height = 15
 
 By default, when the :MRU command is invoked, the MRU list will be displayed
 in a new window. Instead, if you want the MRU plugin to reuse the current
-window, then you can set the 'MRU_Use_Current_Window' variable to one.
+window, then you can set the `MRU_Use_Current_Window` variable to one.
 
       let MRU_Use_Current_Window = 1
 
@@ -151,27 +151,27 @@ the file is also opened in the current window.
 
 When you select a file from the MRU window, the MRU window will be
 automatically closed and the selected file will be opened in the previous
-window. You can set the 'MRU_Auto_Close' variable to zero to keep the MRU
+window. You can set the `MRU_Auto_Close` variable to zero to keep the MRU
 window open.
 
       let MRU_Auto_Close = 0
 
 If you don't use the "File->Recent Files" menu and want to disable it,
-then you can set the 'MRU_Add_Menu' variable to zero. By default, the
+then you can set the `MRU_Add_Menu` variable to zero. By default, the
 menu is enabled.
 
       let MRU_Add_Menu = 0
 
 If too many file names are present in the MRU list, then updating the MRU
 menu to list all the file names makes Vim slow. To avoid this, the
-MRU_Max_Menu_Entries variable controls the number of file names to show in
+`MRU_Max_Menu_Entries` variable controls the number of file names to show in
 the MRU menu. By default, this is set to 10. You can change this to show
 more entries in the menu.
 
       let MRU_Max_Menu_Entries = 20
 
 If many file names are present in the MRU list, then the MRU menu is split
-into sub-menus. Each sub-menu contains MRU_Max_Submenu_Entries file names.
+into sub-menus. Each sub-menu contains `MRU_Max_Submenu_Entries` file names.
 The default setting for this is 10. You can change this to increase the
 number of file names displayed in a single sub-menu:
 
