@@ -117,11 +117,11 @@ By default, all the edited file names will be added to the MRU list. If you
 want to exclude file names matching a list of patterns, you can set the
 MRU_Exclude_Files variable to a list of Vim regular expressions. By default,
 this variable is set to an empty string. For example, to not include files
-in the temporary (/tmp, /var/tmp and d:\temp) directories, you can set the
+in the temporary (/tmp, /var/tmp and D:\temp) directories, you can set the
 MRU_Exclude_Files variable to
 
       let MRU_Exclude_Files = '^/tmp/.*\|^/var/tmp/.*'  " For Unix
-      let MRU_Exclude_Files = '^c:\\temp\\.*'           " For MS-Windows
+      let MRU_Exclude_Files = '^D:\\temp\\.*'           " For MS-Windows
 
 The specified pattern should be a Vim regular expression pattern.
 
