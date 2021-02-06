@@ -106,9 +106,9 @@ Whenever the MRU list changes, the MRU file is updated with the latest MRU list.
 
 The `MRUFilename` syntax group is used to highlight the file names in the MRU window. By default, this syntax group is linked to the Identifier highlight group. You can change the highlight group by adding the following line in your .vimrc:
 
-   highlight link MRUFileName LineNr
+    highlight link MRUFileName LineNr
 
-The MRU buffer uses the mru file type. You can use this file type to add custom auto commands, syntax highlighting, etc.
+The MRU buffer uses the `mru` file type. You can use this file type to add custom auto commands, syntax highlighting, etc.
 
 # Configuration
 
