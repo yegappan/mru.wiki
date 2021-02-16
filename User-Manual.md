@@ -122,10 +122,13 @@ The `MruGetFiles()` function can be used to get the current list of file names i
 
     " search for 'my_text' in all the files in the MRU list
     :vimgrep my_text `=MruGetFiles()`
+
     " search for 'my_text' in the files ending in .java in the MRU list
     :vimgrep my_text `=MruGetFiles('.java')`
+
     " add all the .py files in the MRU list to the argument list
     :n `=MruGetFiles('.py')`
+
     " Add the files in MRU list to a quickfix list
     :call setqflist([], ' ', {'efm' : '%f', 'lines' : MruGetFiles()})
 
