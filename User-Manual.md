@@ -2,7 +2,7 @@
 
 The Most Recently Used (MRU) plugin provides an easy access to a list of recently opened/edited files in Vim. This plugin automatically stores the file names as you open/edit them in Vim.
 
-This plugin will work on all the platforms where Vim is supported. This plugin will work in both console and GUI Vim. This version of the MRU plugin needs Vim 7.0 and above.
+This plugin works with both Vim and Neovim and will work on all the platforms where Vim/Neovim are supported.  This plugin will work in both console and GUI Vim. This version of the MRU plugin needs Vim 7.0 and above.
 
 The recently used filenames are stored in a file specified by the Vim `MRU_File` variable.
 
@@ -39,6 +39,12 @@ You can also install the latest version of the plugin directly from github using
 
     $ mkdir -p $HOME/.vim/pack/downloads/start/mru
     $ cd $HOME/.vim/pack/downloads/start/mru
+    $ git clone https://github.com/yegappan/mru
+
+For Neovim:
+
+    $ mkdir -p $HOME/.config/nvim/pack/downloads/start/mru
+    $ cd $HOME/.config/nvim/pack/downloads/start/mru
     $ git clone https://github.com/yegappan/mru
 
 # Usage
@@ -109,6 +115,19 @@ The `MRUFilename` syntax group is used to highlight the file names in the MRU wi
     highlight link MRUFileName LineNr
 
 The MRU buffer uses the `mru` file type. You can use this file type to add custom auto commands, syntax highlighting, etc.
+
+After using the MRU plugin for a period of time, the MRU list may contain files which are no longer present in the system. The `:MruRefresh` command can be used to remove non-existing files from the MRU list.
+
+The `MruGetFiles()` function can be used to get the current list of file names in the MRU list as a `List`. This can be used with Ex commands that accept one or more file names as argument. Some example uses for this function are below:
+
+    " search for 'my_text' in all the files in the MRU list
+    :vimgrep my_text `=MruGetFiles()`
+    " search for 'my_text' in the files ending in .java in the MRU list
+    :vimgrep my_text `=MruGetFiles('.java')`
+    " add all the .py files in the MRU list to the argument list
+    :n `=MruGetFiles('.py')`
+    " Add the files in MRU list to a quickfix list
+    :call setqflist([], ' ', {'efm' : '%f', 'lines' : MruGetFiles()})
 
 # Configuration
 
