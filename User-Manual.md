@@ -2,7 +2,7 @@
 
 The Most Recently Used (MRU) plugin provides an easy access to a list of recently opened/edited files in Vim. This plugin automatically stores the file names as you open/edit them in Vim.
 
-This plugin works with both Vim and Neovim and will work on all the platforms where Vim/Neovim are supported.  This plugin will work in both console and GUI Vim. This version of the MRU plugin needs Vim 7.0 and above.
+This plugin works with both Vim and Neovim and will work on all the platforms where Vim/Neovim are supported.  This plugin will work in both console and GUI Vim. This version of the MRU plugin needs Vim 7.0 and above or NeoVim..
 
 The recently used filenames are stored in a file specified by the Vim `MRU_File` variable.
 
@@ -25,8 +25,7 @@ Alternatively, you can also manually download and install the plugin using the f
 	plugin/mru.vim - MRU plugin
 	doc/mru.txt    - documentation (help) file
 
-1. Change to the $HOME/.vim/doc or $HOME/vimfiles/doc directory, start Vim and
-   run the `:helptags .` command to process the help file. Without this step,
+1. Start Vim and run the `:helptags ALL` command to process the help file. Without this step,
    you cannot jump to the MRU help topics.
 1. Restart Vim.
 1. You can use the `:MRU` command to list and edit the recently used files.
@@ -39,16 +38,18 @@ You can also install the latest version of the plugin directly from github using
 
     $ mkdir -p $HOME/.vim/pack/downloads/start/mru
     $ cd $HOME/.vim/pack/downloads/start/mru
-    $ git clone https://github.com/yegappan/mru
+    $ git clone git@github.com:yegappan/mru.git
 
 For Neovim:
 
     $ mkdir -p $HOME/.config/nvim/pack/downloads/start/mru
     $ cd $HOME/.config/nvim/pack/downloads/start/mru
-    $ git clone https://github.com/yegappan/mru
+    $ git clone git@github.com:yegappan/mru.git
 
 # Usage
 To list and edit files from the Most Recently Used (MRU) list, you can use the `:MRU` command.  The `:MRU` command displays the list of recently used files in a temporary Vim window.  If the MRU window is already opened, then the MRU list currently displayed in the window is refreshed.
+
+Alternatively, the `:MRUToggle` command will toggle (open or close) the MRU window; so that if it is already opened, running `:MRUToggle` will close the window.
 
 If you are using GUI Vim, then the names of the recently edited files are added to the `File->Recent Files` menu. You can select the name of a file from this sub-menu to edit the file.
 
@@ -105,6 +106,16 @@ To display only files matching a pattern from the MRU list in the MRU window, yo
 The above command displays only the file names containing the string "mystr" in them.  When you specify a partial file name and only one matching filename is found, then the `:MRU` command will edit that file.
 
 The `:MRU` command supports command-line completion of file names from the MRU list. You can enter a partial file name and then press `<Tab>` or `<Ctrl-D>` to complete or list all the matching file names. Note that after typing the `:MRU` command, you have to enter a space before completing the file names with `<Tab>`.
+
+When the search pattern supplied to the `:MRU` command matches only one file, then the file will be opened in the current window if it contains an
+unmodified buffer. Otherwise it will be opened in a new window.  You can use command-line completion to select a file and directly open the file without opening the MRU window. If you are using Vim version 8.0 and above, you can use the command modifiers (`:leftabove`, `:rightbelow`, `:vertical`, `:tab`, etc.) to open the file in a horizontally or vertically split window or a tab page.  Example:
+
+    :topleft MRU myfile.py		" horizontally split topmost window
+    :botright MRU myfile.py		" horizontally split bottommost window
+    :vertical MRU myfile.py		" vertically split window
+    :vertical topleft MRU myfile.py	" vertically split far-left window
+    :vertical botright MRU myfile.py	" vertically split far-right window
+    :tab MRU myfile.py			" new tab page
 
 When a file supplied to the `:MRU` command is not present in the MRU list, but it is a readable file, then the file will be opened (even though it is not present in the MRU list). This is useful if you want to open a file present in the same directory as a file in the MRU list. You can use the command-line completion of the `:MRU` command to complete the full path of a file and then modify the path to open another file present in the same path.
 
