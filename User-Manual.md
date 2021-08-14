@@ -38,13 +38,13 @@ You can also install the latest version of the plugin directly from github using
 
     $ mkdir -p $HOME/.vim/pack/downloads/start/mru
     $ cd $HOME/.vim/pack/downloads/start/mru
-    $ git clone git@github.com:yegappan/mru.git
+    $ git clone https://github.com/yegappan/mru.git
 
 For Neovim:
 
     $ mkdir -p $HOME/.config/nvim/pack/downloads/start/mru
     $ cd $HOME/.config/nvim/pack/downloads/start/mru
-    $ git clone git@github.com:yegappan/mru.git
+    $ git clone https://github.com/yegappan/mru.git
 
 # Usage
 To list and edit files from the Most Recently Used (MRU) list, you can use the `:MRU` command.  The `:MRU` command displays the list of recently used files in a temporary Vim window.  If the MRU window is already opened, then the MRU list currently displayed in the window is refreshed.
