@@ -18,7 +18,7 @@ Alternatively, you can also manually download and install the plugin using the f
 
 1. Download the mru.zip file from https://github.com/yegappan/mru/releases
 1. Unzip the mru.zip file into the $HOME/.vim directory for Linux/MacOS/Unix
-   systems or the $HOMEPATH/vimfiles directory for MS-Windows.  After this
+   systems or the %HOMEPATH%/vimfiles directory for MS-Windows.  After this
    step, you should have the following files (the directory structure should
    be preserved):
 
@@ -32,7 +32,7 @@ Alternatively, you can also manually download and install the plugin using the f
    In GUI Vim, you can use the `File->Recent Files` menu to access the
    recently used files.
 
-To uninstall the MRU plugin, either use the uninstall command provided by the plugin manager or manually remove the plugin/mru.vim, and doc/mru.txt files from either the $HOME/.vim or $HOME/vimfiles directory.
+To uninstall the MRU plugin, either use the uninstall command provided by the plugin manager or manually remove the plugin/mru.vim, and doc/mru.txt files from either the $HOME/.vim or the %HOME%/vimfiles directory.
 
 You can also install the latest version of the plugin directly from github using the following steps (in Vim 8.0 and above): >
 
@@ -103,7 +103,7 @@ To display only files matching a pattern from the MRU list in the MRU window, yo
 
     :MRU mystr
 
-The above command displays only the file names containing the string "mystr" in them.  When you specify a partial file name and only one matching filename is found, then the `:MRU` command will edit that file.
+The above command displays only the file names containing the string "mystr" in them.  When you specify a partial file name and only one matching filename is found, then the `:MRU` command will edit that file.  If you are using Vim version 8.2.1665 and after, then the MRU plugin will use fuzzy matching to get the list of file names matching the supplied string.
 
 The `:MRU` command supports command-line completion of file names from the MRU list. You can enter a partial file name and then press `<Tab>` or `<Ctrl-D>` to complete or list all the matching file names. Note that after typing the `:MRU` command, you have to enter a space before completing the file names with `<Tab>`.
 
@@ -162,6 +162,7 @@ MRU_FuzzyMatch | use fuzzy match for filtering file names
 MRU_Add_Menu | add MRU files to the `Recent Files` menu
 MRU_Max_Menu_Entries | maximum number of entries in the MRU menu
 MRU_Max_Submenu_Entries | maximum number of entries in the MRU submenu
+MRU_Set_Alternate_File | set the alternate file on plugin startup
 MRU_Filename_Format | patterns to populate and parse file names in the MRU window
 
 These variables are described in more detail below.
@@ -237,6 +238,12 @@ If too many file names are present in the MRU list, then updating the MRU menu t
 If many file names are present in the MRU list, then the MRU menu is split into sub-menus. Each sub-menu contains `MRU_Max_Submenu_Entries` file names.  The default setting for this is 10. You can change this to increase the number of file names displayed in a single sub-menu:
 
 	let MRU_Max_Submenu_Entries = 15
+
+#### MRU_Set_Alternate_File
+When the MRU plugin starts up, if the `MRU_Set_Alternate_File` variable is set to 1, then it sets the alternate file (`alternate-file`) to the first file in the MRU list. You can edit this file using the `:e #` command. By default this variable is set to 0. You can enable this behavior, by setting the
+`MRU_Set_Alternate_File` variable to 1:
+
+	let MRU_Set_Alternate_File = 1
 
 #### MRU_Filename_Format
 In the MRU window, the filenames are displayed in two parts. The first part contains the file name without the path and the second part contains the full path to the file in parenthesis. This format is controlled by the `MRU_Filename_Format` variable. If you prefer to change this to some other format, then you can modify the `MRU_Filename_Format` variable.
