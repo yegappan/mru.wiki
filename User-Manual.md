@@ -22,8 +22,8 @@ Alternatively, you can also manually download and install the plugin using the f
    step, you should have the following files (the directory structure should
    be preserved):
 
-	plugin/mru.vim - MRU plugin
-	doc/mru.txt    - documentation (help) file
+       plugin/mru.vim - MRU plugin
+       doc/mru.txt    - documentation (help) file
 
 1. Start Vim and run the `:helptags ALL` command to process the help file. Without this step,
    you cannot jump to the MRU help topics.
